@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EB Alert</title>
+</head>
+<body style="text-align:center; margin-top:50px;">
+
+<h2>⚡ Send Alert</h2>
+
+<input type="text" id="msg" placeholder="Enter message" />
+<br><br>
+
+<button onclick="sendSMS()">Send Message</button>
+
+<script>
+function sendSMS() {
+  let msg = document.getElementById("msg").value;
+
+  fetch("https://your-project.firebaseio.com/alert.json", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      status: "SEND_SMS",
+      message: msg
+    })
+  }).then(() => {
+    alert("Sent to ESP32");
+  });
+}
+</script>
+
+</body>
+</html>
